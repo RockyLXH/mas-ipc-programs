@@ -27,6 +27,10 @@
         {
             "name": "web_logger",
             "uri": "vscode-remote://wsl+maestrodev/mnt/c/MasWorkspace/web_logger"
+        },
+        {
+            "name": "pos_to_force",
+            "uri": "vscode-remote://wsl+maestrodev/mnt/c/MasWorkspace/pos_to_force"
         }
     ],
     "settings": {

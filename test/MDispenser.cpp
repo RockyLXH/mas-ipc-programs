@@ -62,7 +62,7 @@ int main()
 	//
 	//	Execute the state machine to handle the system sequences and control
 	//
-	// MachineSequences();
+	MachineSequences();
 	//
 	//	Close what needs to be closed before program termination
 	//
@@ -134,10 +134,10 @@ void MainInit()
 #ifdef SINGLE_VALVE
 	sprintf(sName, "a01");
 	cAxes[eX].InitAxisData(sName, gConnHndl);
-	sprintf(sName, "a02");
-	cAxes[eY].InitAxisData(sName, gConnHndl);
-	sprintf(sName, "a03");
-	cAxes[eZ].InitAxisData(sName, gConnHndl);
+	// sprintf(sName, "a02");
+	// cAxes[eY].InitAxisData(sName, gConnHndl);
+	// sprintf(sName, "a03");
+	// cAxes[eZ].InitAxisData(sName, gConnHndl);
 #endif
 
 #ifdef SINGLE_VALVE_3D
@@ -253,8 +253,8 @@ void MainInit()
 		}
 	}
 
-try
-{
+	// try
+	// {
 
 	sprintf(str1, "I0x603F.0");
 	for (i = 0; i < MAX_AXES; i++)
@@ -265,16 +265,16 @@ try
 		}
 		catch (CMMCException &ex)
 		{
-			// printf("AxisRef: %d, ERROR: %s error %d, status %d\n", cAxes[i].GetRef(), ex.what(), (short)ex.error(), ex.status());
+			printf("File: %s, Line: %d\n%s\n", __FILE__, __LINE__, ex.what());
 			std::cout << "in catch" << std::endl;
-			throw ;
+			// throw;
 		}
 	}
-}
-catch (CMMCException &ex)
-{
-	std::cerr << "in outter catch\n";
-}
+	// }
+	// catch (CMMCException &ex)
+	// {
+	// 	std::cerr << "in outter catch\n";
+	// }
 
 	sprintf(str1, "I0x683F.0");
 	for (i = 0; i < MAX_AXES; i++)
@@ -1412,7 +1412,7 @@ void WriteAllOutputData()
 ============================================================================
 */
 void StateFunction_PTP(int iAxis)
-{	//
+{ //
 	//	Handle the sub-state machine.
 	//
 	//	The value of the Sub-State variable is used to make decisions of the sub-states machine and to call,

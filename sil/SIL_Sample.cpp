@@ -14,7 +14,7 @@
 #include "SIL_Sample.h" // Application header file.
 #include "tools.h"
 #include "fmt/base.h"
-// #include "fmt/ranges.h" // uncomment it if print a vector or array.
+// #include "fmt/ranges.h" // uncomment it when printing a vector or array.
 // #include "tools/toml.hpp"
 #include "pugixml.hpp"
 
